@@ -25,7 +25,7 @@ export class TodoFormComponent implements OnInit, OnChanges {
   @ViewChild('isCompleted') isCompleted!: ElementRef;
 
   @Output() emitNewTodo: EventEmitter<Itodo> = new EventEmitter<Itodo>();
-    @Output() emitUpdatedObj: EventEmitter<Itodo> = new EventEmitter<Itodo>();
+  @Output() emitUpdatedObj: EventEmitter<Itodo> = new EventEmitter<Itodo>();
   constructor() {}
   ngOnChanges(changes: SimpleChanges): void {
     if (!!changes['editObj'].currentValue) {
@@ -53,17 +53,20 @@ export class TodoFormComponent implements OnInit, OnChanges {
   }
 
   onUpdatedTodo() {
-    let UPDATED_OBJ: Itodo = {
-      id: this.editObj.id,
-      todoItem: this.todoItem.nativeElement.value,
-      isCompleted:
-        this.isCompleted.nativeElement.value === 'true' ? true : false,
-    };
+    let val1: string = this.todoItem.nativeElement.value;
+    if (val1.length > 0) {
+      let UPDATED_OBJ: Itodo = {
+        id: this.editObj.id,
+        todoItem: this.todoItem.nativeElement.value,
+        isCompleted:
+          this.isCompleted.nativeElement.value === 'true' ? true : false,
+      };
 
-    console.log(UPDATED_OBJ);
-     this.emitUpdatedObj.emit(UPDATED_OBJ);
+      console.log(UPDATED_OBJ);
+      this.emitUpdatedObj.emit(UPDATED_OBJ);
       this.todoItem.nativeElement.value = '';
       this.isCompleted.nativeElement.value = true;
       this.isInEditMode = false;
+    }
   }
 }

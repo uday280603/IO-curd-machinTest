@@ -69,6 +69,13 @@ export class StudentFormComponent implements OnInit, OnChanges {
   }
 
   onUpdatedStd() {
+
+let val1 : string = this.fname.nativeElement.value;
+let val2 : string = this.lname.nativeElement.value;
+let val3 : string = this.email.nativeElement.value;
+let val4 : string = this.contact.nativeElement.value;
+if(val1.length > 0 && val2.length > 0   && val3.length > 0  && val4.length > 0){
+      
     let UPDATED_OBJ: Istudent = {
       stdId: this.editObj.stdId,
       fname: this.fname.nativeElement.value,
@@ -84,5 +91,8 @@ export class StudentFormComponent implements OnInit, OnChanges {
     this.contact.nativeElement.value = '';
     this.isActive.nativeElement.value = true;
     this.isInEditMode=false;
+
+}
+
   }
 }
