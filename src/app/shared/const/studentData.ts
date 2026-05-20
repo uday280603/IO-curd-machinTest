@@ -1,6 +1,6 @@
 import { Istudent } from "../models/Istudent";
 
-export let student  : Istudent[]= [
+export let studentData  : Istudent[]= [
   {
     stdId: 101,
     fname: "John",

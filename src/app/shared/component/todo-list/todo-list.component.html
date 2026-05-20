@@ -1,0 +1,18 @@
+<div class="card" *ngIf="getAllTodos.length > 0; else noTodo">
+    <div class="card-body">
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of getAllTodos ; trackby trackByFun">
+
+                <strong>{{todo.todoItem}}</strong>
+                <div class="d-flex justify-content-between">
+                    <button class="btn btn-sm btn-primary mr-2" (click)="onEditTodo(todo)">Edit</button>
+                     <button class="btn btn-sm btn-danger" (click)="onRemoveTodo(todo.id)">Delete</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<ng-template #noTodo>
+    <p class="alert alert-info">No Todo Data....!</p>
+</ng-template>

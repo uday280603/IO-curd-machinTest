@@ -1,0 +1,14 @@
+<div class="row">
+  <div class="col-md-4">
+    <app-student-form (emitnewStudentObj)="newStudent($event)"
+    (emitUpdatedObj)="getUpdatedObj($event)"
+    [editObj]="editObjToPatch"></app-student-form>
+  </div>
+  <div class="col-md-8">
+    <app-student-table 
+    [getAllStudent]="studentArr"
+    (emitRemovoId)="getRemoveId($event)"
+    (emitEditObj)="getEmitObj($event)"
+    ></app-student-table>
+  </div>
+</div>
